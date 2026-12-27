@@ -335,17 +335,17 @@ html:not([data-mc-terrain]) #appNav button.active{background:linear-gradient(155
 @media(prefers-color-scheme:dark){html:not([data-mc-terrain]) #appNav{background:linear-gradient(155deg,#ffffff24,transparent 38%,#ffffff0d),rgba(15,34,24,.67)!important}html:not([data-mc-terrain]) #appNav button{color:#fff!important;text-shadow:0 1px 3px #102219}}
 html:not([data-mc-terrain]) :is(#appView,#mycoLexOverlay) .card{box-shadow:inset 0 1px 1px #ffffff40,0 3px 12px #10221920!important}
 html:not([data-mc-terrain]) :is(#appView,#panelBody,#mycoLexOverlay,.observationBox,.spotCard) button:not(:disabled){box-shadow:inset 0 1px 1px #ffffff50,inset 0 -1px 1px #ffffff18,0 2px 6px #10221920}
-html:not([data-mc-terrain]) #appView :is(#speciesPrev,#speciesNext){background:rgba(250,255,250,.80)!important;color:#183b2a!important;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);border:1px solid #ffffff80}
+
 #appView :is(#speciesPrev,#speciesNext){min-width:44px;min-height:44px}
 #appView input[type=checkbox]{color-scheme:light;accent-color:#34835c}
 #appView summary{list-style:none}
 #appView summary::-webkit-details-marker{display:none}
 #appView summary:before{content:"";display:inline-block;width:.55em;height:.55em;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin:0 .65em .12em .12em}
 #appView details[open]>summary:before{transform:rotate(45deg);margin-bottom:.24em}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html:not([data-mc-terrain]) #appNav{background:#fffefa!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html:not([data-mc-terrain]) #appNav button{color:#173b2b!important;text-shadow:none!important}html:not([data-mc-terrain]) #appView :is(#speciesPrev,#speciesNext){background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){html:not([data-mc-terrain]) #appNav{background:#fffefa!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html:not([data-mc-terrain]) #appNav button{color:#173b2b!important;text-shadow:none!important}}
 </style>
 <style id="forest-glass-v10">
-#appView :is(#speciesPrev,#speciesNext){background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;color:white!important;width:44px!important;height:44px!important;display:grid;place-items:center;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px #000)}
+html body #appView :is(#speciesPrev,#speciesNext){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;appearance:none!important;-webkit-appearance:none!important;background-image:none!important;border:0!important;box-shadow:none!important;color:white!important;width:44px!important;height:44px!important;display:grid;place-items:center;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 2px #000)}
 #appView :is(#speciesPrev,#speciesNext) svg{width:26px;height:26px}
 .panel:not(.collapsed){display:flex;flex-direction:column;overflow:hidden}
 .panel:not(.collapsed) .panelHead{flex:0 0 auto;position:relative;background:var(--mc-surface);z-index:3}
@@ -558,7 +558,7 @@ const rows=ecologicalProfiles.map(([name,latin,trees,months,min,max])=>{
 }).sort((a,b)=>b.value-a.value);
 html+='<br><br><b>🍄 Indice écologique par espèce</b><br>'+rows.map(r=>'<details><summary>'+safe(r.name)+' : '+(r.coverage>=60?r.value+'/100':'données insuffisantes')+' · couverture '+Math.round(r.coverage/120*100)+' %</summary>'+safe(r.note)+'<br>'+r.criteria.map(c=>safe(c[0])+': '+(c[2]===null?'inconnu':c[2]===1?'compatible':c[2]===.5?'intermédiaire':'hors profil indicatif')).join('<br>')+'</details>').join('');
 html+='<br><small>Indice heuristique non calibré, pas une probabilité. Poids expérimentaux : habitat 40, saison 20, température 20, pluie 20, pH 20 (sur 120). Pluie et température : seuils exploratoires, non validés par espèce. pH évalué pour six profils seulement. Texture, drainage, altitude, exposition et observations affichés séparément, sans pondération non documentée. Une valeur faible ne prouve pas une absence. Nouveaux profils : saison et habitat indicatifs, météo spécifique non renseignée. Les pleurotes nécessitent un substrat ligneux compatible ; un peuplement seul ne suffit pas. Les bolets ne sont pas tous comestibles.</small>';
-if(temp!==null||rain!==null)html+='<br>🌧️ '+(rain===null?'pluie inconnue':rain.toFixed(1)+' mm / 7 j')+' · 🌡️ '+(temp===null?'température inconnue':temp.toFixed(1)+' °C');
+if(temp!==null||rain!==null)html+='<br>🌧️ '+(rain===null?'pluie inconnue':rain.toFixed(1)+' mm / 7 j')+' · <span class="mc-ui-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0zM12 9v8"/></svg></span> '+(temp===null?'température inconnue':temp.toFixed(1)+' °C');
 const fmt=(v,u='')=>Number.isFinite(v)?v.toFixed(1)+u:'inconnu';
 html+='<br><br><b>Sol et terrain (estimations)</b><br>pH : '+fmt(spotSoil?.ph)+' · sable : '+fmt(spotSoil?.sand,' %')+' · limon : '+fmt(spotSoil?.silt,' %')+' · argile : '+fmt(spotSoil?.clay,' %');
 html+='<br>Altitude : '+fmt(spotTerrain?.elevation,' m')+' · pente : '+fmt(spotTerrain?.slope,'°')+' · exposition : '+(spotTerrain?.slope>=1?fmt(spotTerrain.aspect,'°'):'indéterminée')+' · creux relatif : '+fmt(spotTerrain?.depression,' m');
@@ -1019,8 +1019,8 @@ if(page==='champignons'){
     (hero?'<img id="speciesHero" src="'+safe(hero.file.startsWith('https://')?hero.file:'./'+hero.file)+'" alt="'+safe(f[0])+'" style="width:100%;height:340px;object-fit:cover;display:block">':'<div style="height:340px"></div>')+
     '<div style="position:absolute;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:5px;z-index:3">'+mycoCategoryBadge(f[1])+mycoPrecautionBadges(f[1])+'</div>'+ 
     '<div style="position:absolute;inset:auto 0 0;padding:64px 60px 18px;color:white;background:linear-gradient(transparent,rgba(0,0,0,.82));pointer-events:none"><strong style="font-size:23px">'+safe(f[0])+'</strong><br><i>'+safe(f[1])+'</i><br><small>'+ (current+1)+' / '+selected.length+'</small></div>'+
-    '<button type="button" id="speciesPrev" aria-label="Champignon précédent" style="position:absolute;left:9px;top:44%;border-radius:50%;width:43px;height:43px;background:#ffffffdf;color:#183b2a;font-size:25px;padding:0">‹</button>'+
-    '<button type="button" id="speciesNext" aria-label="Champignon suivant" style="position:absolute;right:9px;top:44%;border-radius:50%;width:43px;height:43px;background:#ffffffdf;color:#183b2a;font-size:25px;padding:0">›</button>'+
+    '<button type="button" id="speciesPrev" aria-label="Champignon précédent" style="position:absolute;left:9px;top:44%;border-radius:50%;width:43px;height:43px;background:transparent;color:white;font-size:25px;padding:0">‹</button>'+
+    '<button type="button" id="speciesNext" aria-label="Champignon suivant" style="position:absolute;right:9px;top:44%;border-radius:50%;width:43px;height:43px;background:transparent;color:white;font-size:25px;padding:0">›</button>'+
    '</div>'+
    '<button id="speciesToggle" type="button" aria-expanded="'+expanded+'" style="width:100%;border-radius:0;padding:15px;font-weight:700">'+(expanded?'▲ Refermer la fiche':'▼ Voir la fiche complète')+'</button>'+
    '<section id="speciesDetails" '+(expanded?'':'hidden')+' style="padding:16px">'+
