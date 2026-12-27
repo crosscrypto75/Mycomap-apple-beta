@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "MycoMap",
-  "short_name": "MycoMap",
+  "name": "MycoMap Apple Beta",
+  "short_name": "MycoMap Beta",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
